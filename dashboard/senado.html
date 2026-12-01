@@ -1162,7 +1162,7 @@ async function cargarDatos() {
 // ─── Fallback con datos del CSV del 26/03/2026 ───────────────────────────────
 function usarFallback() {
 // FALLBACK:START
-  // Datos generados automáticamente el 2026-11-30 — no editar a mano
+  // Datos generados automáticamente el 2026-12-01 — no editar a mano
   PARTIDOS_DATA =   [
     { partido:"Unión por la Patria", bancas:22, participation_pct:91.0, 'Mayoría':12, 'Primera Minoría':10, votos_afirmativos:1847, votos_negativos:2352, abstenciones:24 },
     { partido:"La Libertad Avanza", bancas:18, participation_pct:96.6, 'Mayoría':14, 'Primera Minoría':4, votos_afirmativos:3436, votos_negativos:211, abstenciones:20 },
@@ -1207,7 +1207,7 @@ function usarFallback() {
     { provincia:"Mendoza", senadores:3, participation_pct:47.1, votos_total:422, partidos:"Frente Cambia Mendoza / Unión por la Patria", 'Mayoría':2, 'Primera Minoría':1 }
   ];
 
-  // FALLBACK: 72 senadores reales (CSV 2026-11-30) — usado cuando la API no responde
+  // FALLBACK: 72 senadores reales (CSV 2026-12-01) — usado cuando la API no responde
   SENADORES_DATA =   [
     { id:546, nombre:"Abad, Maximiliano", provincia:"Buenos Aires", partido:"Unión Cívica Radical", rol_provincial:"Primera Minoría", participation_pct:92.42, votos_afirmativos:165, votos_negativos:30, ausencias:16, abstenciones:0, votos_total:211, foto:"https://api.argentinadatos.com/static/senado/senadores/546.gif", email:null, telefono:null, fuente:'fallback' },
     { id:545, nombre:"De Pedro, Eduardo Enrique", provincia:"Buenos Aires", partido:"Unión por la Patria", rol_provincial:"Mayoría", participation_pct:91.47, votos_afirmativos:64, votos_negativos:128, ausencias:18, abstenciones:1, votos_total:211, foto:"https://api.argentinadatos.com/static/senado/senadores/545.gif", email:null, telefono:null, fuente:'fallback' },
