@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 actualizar_comparativa_senado.py
 Actualiza dashboard/comparativa_senado.html con datos del scraper.
@@ -347,8 +347,8 @@ def actualizar_comparativa(datos_kpi: dict = None,
 # tabla generada). Todo lo demás en esta tabla sale del recibo oficial real
 # (scripts/monitorear_dieta.py, PDF de senado.gob.ar) + TC real (BCRA/dolarapi).
 # Presupuesto del Senado: crédito vigente 2026 (servicio 312 HSN) según Presupuesto
-# Abierto / MECON (dataset credito-anual-2026, act. 07/10/2026). Actualizar a mano.
-PRESUPUESTO_SENADO_MM = 267_406
+# Abierto / MECON (dataset credito-anual-2026, act. 02/12/2026). Actualizar a mano.
+PRESUPUESTO_SENADO_MM = 268_356
 POBLACION_ARG = 47_000_000
 
 DIETA_SIN_AUMENTO_BRUTO = 9_500_000
@@ -499,3 +499,4 @@ if __name__ == "__main__":
         datos_leyes=datos_leyes_ejemplo,
         datos_paises=datos_paises_ejemplo,
     )
+

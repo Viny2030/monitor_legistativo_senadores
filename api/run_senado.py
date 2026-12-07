@@ -1,4 +1,4 @@
-"""
+﻿"""
 api/run_senado.py — API standalone del módulo Senado
 Uso: uvicorn api.run_senado:app --host 0.0.0.0 --port $PORT
 Docs: /docs
@@ -638,7 +638,7 @@ def frescura():
          "frecuencia": "diaria (el Senado publica un recibo por mes)", "max_dias_carga": 3, "max_dias_periodo": 60,
          "nota": "El monitor revisa el recibo todos los días; si el período no avanza, el Senado no publicó uno nuevo."},
         {"id": "presupuesto", "dato": "Presupuesto del Senado (crédito vigente)", "fuente": "Presupuesto Abierto — SAF 312",
-         "periodo": "crédito vigente 2026 al 07/10/2026", "periodo_fin": "2026-10-07", "ultima_carga": None,
+         "periodo": "crédito vigente 2026 al 02/12/2026", "periodo_fin": "2026-12-02", "ultima_carga": None,
          "frecuencia": "manual (valor escrito en las páginas)", "max_dias_periodo": 60,
          "nota": "Valor fijo en el HTML: se actualiza a mano con el último corte de Presupuesto Abierto."},
     ]
@@ -692,3 +692,4 @@ def salud():
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run("api.run_senado:app", host="0.0.0.0", port=8000, reload=True)
+
