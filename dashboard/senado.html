@@ -1162,7 +1162,7 @@ async function cargarDatos() {
 // ─── Fallback con datos del CSV del 26/03/2026 ───────────────────────────────
 function usarFallback() {
 // FALLBACK:START
-  // Datos generados automáticamente el 2026-12-10 — no editar a mano
+  // Datos generados automáticamente el 2026-12-11 — no editar a mano
   PARTIDOS_DATA =   [
     { partido:"Unión por la Patria", bancas:22, participation_pct:91.0, 'Mayoría':12, 'Primera Minoría':10, votos_afirmativos:1847, votos_negativos:2352, abstenciones:24 },
     { partido:"La Libertad Avanza", bancas:18, participation_pct:96.6, 'Mayoría':14, 'Primera Minoría':4, votos_afirmativos:3436, votos_negativos:211, abstenciones:20 },
@@ -1170,10 +1170,10 @@ function usarFallback() {
     { partido:"Fuerza Patria", bancas:4, participation_pct:94.6, 'Mayoría':2, 'Primera Minoría':2, votos_afirmativos:282, votos_negativos:512, abstenciones:4 },
     { partido:"Alianza por Santa Cruz", bancas:2, participation_pct:93.4, 'Mayoría':2, 'Primera Minoría':0, votos_afirmativos:236, votos_negativos:156, abstenciones:2 },
     { partido:"Eco + Vamos Corrientes", bancas:2, participation_pct:98.3, 'Mayoría':2, 'Primera Minoría':0, votos_afirmativos:397, votos_negativos:18, abstenciones:0 },
-    { partido:"Frente Cambia Mendoza", bancas:2, participation_pct:45.0, 'Mayoría':2, 'Primera Minoría':0, votos_afirmativos:181, votos_negativos:9, abstenciones:0 },
-    { partido:"Frente Cívico por Santiago", bancas:2, participation_pct:86.3, 'Mayoría':2, 'Primera Minoría':0, votos_afirmativos:154, votos_negativos:208, abstenciones:2 },
-    { partido:"Frente Renovador de la Concordia-Innovación Federal", bancas:2, participation_pct:100.0, 'Mayoría':2, 'Primera Minoría':0, votos_afirmativos:408, votos_negativos:14, abstenciones:0 },
     { partido:"Partido Renovador Federal", bancas:2, participation_pct:98.3, 'Mayoría':2, 'Primera Minoría':0, votos_afirmativos:387, votos_negativos:26, abstenciones:2 },
+    { partido:"Frente Renovador de la Concordia-Innovación Federal", bancas:2, participation_pct:100.0, 'Mayoría':2, 'Primera Minoría':0, votos_afirmativos:408, votos_negativos:14, abstenciones:0 },
+    { partido:"Frente Cívico por Santiago", bancas:2, participation_pct:86.3, 'Mayoría':2, 'Primera Minoría':0, votos_afirmativos:154, votos_negativos:208, abstenciones:2 },
+    { partido:"Frente Cambia Mendoza", bancas:2, participation_pct:45.0, 'Mayoría':2, 'Primera Minoría':0, votos_afirmativos:181, votos_negativos:9, abstenciones:0 },
     { partido:"Fuerza Entre Ríos", bancas:1, participation_pct:82.9, 'Mayoría':0, 'Primera Minoría':1, votos_afirmativos:59, votos_negativos:114, abstenciones:2 },
     { partido:"Hacemos por Córdoba", bancas:1, participation_pct:64.0, 'Mayoría':0, 'Primera Minoría':1, votos_afirmativos:97, votos_negativos:22, abstenciones:16 },
     { partido:"Primero Los Salteños", bancas:1, participation_pct:96.7, 'Mayoría':0, 'Primera Minoría':1, votos_afirmativos:180, votos_negativos:22, abstenciones:2 },
@@ -1207,7 +1207,7 @@ function usarFallback() {
     { provincia:"Mendoza", senadores:3, participation_pct:47.1, votos_total:422, partidos:"Frente Cambia Mendoza / Unión por la Patria", 'Mayoría':2, 'Primera Minoría':1 }
   ];
 
-  // FALLBACK: 72 senadores reales (CSV 2026-12-10) — usado cuando la API no responde
+  // FALLBACK: 72 senadores reales (CSV 2026-12-11) — usado cuando la API no responde
   SENADORES_DATA =   [
     { id:546, nombre:"Abad, Maximiliano", provincia:"Buenos Aires", partido:"Unión Cívica Radical", rol_provincial:"Primera Minoría", participation_pct:92.42, votos_afirmativos:165, votos_negativos:30, ausencias:16, abstenciones:0, votos_total:211, foto:"https://api.argentinadatos.com/static/senado/senadores/546.gif", email:null, telefono:null, fuente:'fallback' },
     { id:545, nombre:"De Pedro, Eduardo Enrique", provincia:"Buenos Aires", partido:"Unión por la Patria", rol_provincial:"Mayoría", participation_pct:91.47, votos_afirmativos:64, votos_negativos:128, ausencias:18, abstenciones:1, votos_total:211, foto:"https://api.argentinadatos.com/static/senado/senadores/545.gif", email:null, telefono:null, fuente:'fallback' },
