@@ -1,12 +1,12 @@
 {
-  "generado_en": "2026-12-14T02:26:54.370077+00:00",
-  "total_senadores": 72,
+  "generado_en": "2026-12-15T08:36:30.158877+00:00",
+  "total_senadores": 73,
   "analisis": {
-    "generado_en": "2026-12-14T02:26:54.370077+00:00",
-    "total_hallazgos": 8,
+    "generado_en": "2026-12-15T08:36:30.158877+00:00",
+    "total_hallazgos": 12,
     "por_severidad": {
       "alta": 1,
-      "media": 1,
+      "media": 5,
       "baja": 6
     },
     "hallazgos": [
@@ -17,45 +17,67 @@
         "senador": "Cornejo, Alfredo Victor"
       },
       {
+        "tipo": "composicion_incompleta",
+        "severidad": "media",
+        "detalle": "La nómina tiene 73 senadores (esperado 72) — revisar si es un problema de scraping o un cambio real de composición."
+      },
+      {
+        "tipo": "provincia_incompleta",
+        "severidad": "media",
+        "detalle": "La Rioja: 4 senador(es) registrado(s) (esperado 3) — posible dato faltante en la fuente (argentinadatos.com).",
+        "provincia": "La Rioja"
+      },
+      {
+        "tipo": "participacion_critica",
+        "severidad": "media",
+        "detalle": "López, Claudia Cecilia (La Libertad Avanza, La Rioja): participación 29.86%.",
+        "senador": "López, Claudia Cecilia"
+      },
+      {
+        "tipo": "delta_composicion",
+        "severidad": "media",
+        "detalle": "La cantidad de senadores en el dataset cambió de 72 a 73 entre corridas — revisar si es una actualización real de composición o un problema del scraper (datos parciales)."
+      },
+      {
         "tipo": "recibo_oficial_desactualizado",
         "severidad": "media",
-        "detalle": "El último recibo oficial leído corresponde a \"Enero 2026\" (347 días atrás). Si hubo un aumento de dieta anunciado por prensa después de ese período, todavía no está reflejado en dieta.json — conviene verificar manualmente contra https://www.senado.gob.ar/prensa/adjunto/descargarArchivo/tipo/Dieta."
+        "detalle": "El último recibo oficial leído corresponde a \"Enero 2026\" (348 días atrás). Si hubo un aumento de dieta anunciado por prensa después de ese período, todavía no está reflejado en dieta.json — conviene verificar manualmente contra https://www.senado.gob.ar/prensa/adjunto/descargarArchivo/tipo/Dieta."
       },
       {
         "tipo": "outlier_estadistico_participacion",
         "severidad": "baja",
-        "detalle": "Vigo, Alejandra María: participación 63.98%, por debajo del piso estadístico (79.22%) del resto del cuerpo.",
+        "detalle": "Vigo, Alejandra María: participación 63.98%, por debajo del piso estadístico (77.74%) del resto del cuerpo.",
         "senador": "Vigo, Alejandra María"
       },
       {
         "tipo": "outlier_estadistico_participacion",
         "severidad": "baja",
-        "detalle": "Pagotto, Juan Carlos: participación 56.87%, por debajo del piso estadístico (79.22%) del resto del cuerpo.",
+        "detalle": "Pagotto, Juan Carlos: participación 56.87%, por debajo del piso estadístico (77.74%) del resto del cuerpo.",
         "senador": "Pagotto, Juan Carlos"
       },
       {
         "tipo": "outlier_estadistico_participacion",
         "severidad": "baja",
-        "detalle": "Cornejo, Alfredo Victor: participación 0.0%, por debajo del piso estadístico (79.22%) del resto del cuerpo.",
+        "detalle": "López, Claudia Cecilia: participación 29.86%, por debajo del piso estadístico (77.74%) del resto del cuerpo.",
+        "senador": "López, Claudia Cecilia"
+      },
+      {
+        "tipo": "outlier_estadistico_participacion",
+        "severidad": "baja",
+        "detalle": "Cornejo, Alfredo Victor: participación 0.0%, por debajo del piso estadístico (77.74%) del resto del cuerpo.",
         "senador": "Cornejo, Alfredo Victor"
       },
       {
         "tipo": "outlier_estadistico_participacion",
         "severidad": "baja",
-        "detalle": "Fernández Sagasti, Anabel: participación 51.18%, por debajo del piso estadístico (79.22%) del resto del cuerpo.",
+        "detalle": "Fernández Sagasti, Anabel: participación 51.18%, por debajo del piso estadístico (77.74%) del resto del cuerpo.",
         "senador": "Fernández Sagasti, Anabel"
       },
       {
         "tipo": "outlier_estadistico_participacion",
         "severidad": "baja",
-        "detalle": "Lewandowski, Marcelo Néstor: participación 74.88%, por debajo del piso estadístico (79.22%) del resto del cuerpo.",
+        "detalle": "Lewandowski, Marcelo Néstor: participación 74.88%, por debajo del piso estadístico (77.74%) del resto del cuerpo.",
         "senador": "Lewandowski, Marcelo Néstor"
-      },
-      {
-        "tipo": "outlier_estadistico_participacion",
-        "severidad": "baja",
-        "detalle": "Moreno, Elia Esther del Carmen: participación 78.2%, por debajo del piso estadístico (79.22%) del resto del cuerpo.",
-        "senador": "Moreno, Elia Esther del Carmen"
       }
     ]
   },
