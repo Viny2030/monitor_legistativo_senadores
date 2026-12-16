@@ -1,12 +1,12 @@
 {
-  "generado_en": "2026-12-15T08:36:30.158877+00:00",
+  "generado_en": "2026-12-16T05:01:03.154125+00:00",
   "total_senadores": 73,
   "analisis": {
-    "generado_en": "2026-12-15T08:36:30.158877+00:00",
-    "total_hallazgos": 12,
+    "generado_en": "2026-12-16T05:01:03.154125+00:00",
+    "total_hallazgos": 11,
     "por_severidad": {
       "alta": 1,
-      "media": 5,
+      "media": 4,
       "baja": 6
     },
     "hallazgos": [
@@ -34,14 +34,9 @@
         "senador": "López, Claudia Cecilia"
       },
       {
-        "tipo": "delta_composicion",
-        "severidad": "media",
-        "detalle": "La cantidad de senadores en el dataset cambió de 72 a 73 entre corridas — revisar si es una actualización real de composición o un problema del scraper (datos parciales)."
-      },
-      {
         "tipo": "recibo_oficial_desactualizado",
         "severidad": "media",
-        "detalle": "El último recibo oficial leído corresponde a \"Enero 2026\" (348 días atrás). Si hubo un aumento de dieta anunciado por prensa después de ese período, todavía no está reflejado en dieta.json — conviene verificar manualmente contra https://www.senado.gob.ar/prensa/adjunto/descargarArchivo/tipo/Dieta."
+        "detalle": "El último recibo oficial leído corresponde a \"Enero 2026\" (349 días atrás). Si hubo un aumento de dieta anunciado por prensa después de ese período, todavía no está reflejado en dieta.json — conviene verificar manualmente contra https://www.senado.gob.ar/prensa/adjunto/descargarArchivo/tipo/Dieta."
       },
       {
         "tipo": "outlier_estadistico_participacion",
