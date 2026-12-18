@@ -1,13 +1,13 @@
 {
-  "generado_en": "2026-12-17T17:12:41.511676+00:00",
+  "generado_en": "2026-12-18T16:45:28.022342+00:00",
   "total_senadores": 73,
   "analisis": {
-    "generado_en": "2026-12-17T17:12:41.511676+00:00",
-    "total_hallazgos": 11,
+    "generado_en": "2026-12-18T16:45:28.022342+00:00",
+    "total_hallazgos": 10,
     "por_severidad": {
       "alta": 1,
       "media": 4,
-      "baja": 6
+      "baja": 5
     },
     "hallazgos": [
       {
@@ -30,49 +30,43 @@
       {
         "tipo": "participacion_critica",
         "severidad": "media",
-        "detalle": "López, Claudia Cecilia (La Libertad Avanza, La Rioja): participación 29.86%.",
+        "detalle": "López, Claudia Cecilia (La Libertad Avanza, La Rioja): participación 38.84%.",
         "senador": "López, Claudia Cecilia"
       },
       {
         "tipo": "recibo_oficial_desactualizado",
         "severidad": "media",
-        "detalle": "El último recibo oficial leído corresponde a \"Enero 2026\" (351 días atrás). Si hubo un aumento de dieta anunciado por prensa después de ese período, todavía no está reflejado en dieta.json — conviene verificar manualmente contra https://www.senado.gob.ar/prensa/adjunto/descargarArchivo/tipo/Dieta."
+        "detalle": "El último recibo oficial leído corresponde a \"Enero 2026\" (352 días atrás). Si hubo un aumento de dieta anunciado por prensa después de ese período, todavía no está reflejado en dieta.json — conviene verificar manualmente contra https://www.senado.gob.ar/prensa/adjunto/descargarArchivo/tipo/Dieta."
       },
       {
         "tipo": "outlier_estadistico_participacion",
         "severidad": "baja",
-        "detalle": "Vigo, Alejandra María: participación 63.98%, por debajo del piso estadístico (77.74%) del resto del cuerpo.",
+        "detalle": "Vigo, Alejandra María: participación 65.7%, por debajo del piso estadístico (77.48%) del resto del cuerpo.",
         "senador": "Vigo, Alejandra María"
       },
       {
         "tipo": "outlier_estadistico_participacion",
         "severidad": "baja",
-        "detalle": "Pagotto, Juan Carlos: participación 56.87%, por debajo del piso estadístico (77.74%) del resto del cuerpo.",
+        "detalle": "Pagotto, Juan Carlos: participación 49.59%, por debajo del piso estadístico (77.48%) del resto del cuerpo.",
         "senador": "Pagotto, Juan Carlos"
       },
       {
         "tipo": "outlier_estadistico_participacion",
         "severidad": "baja",
-        "detalle": "López, Claudia Cecilia: participación 29.86%, por debajo del piso estadístico (77.74%) del resto del cuerpo.",
+        "detalle": "López, Claudia Cecilia: participación 38.84%, por debajo del piso estadístico (77.48%) del resto del cuerpo.",
         "senador": "López, Claudia Cecilia"
       },
       {
         "tipo": "outlier_estadistico_participacion",
         "severidad": "baja",
-        "detalle": "Cornejo, Alfredo Victor: participación 0.0%, por debajo del piso estadístico (77.74%) del resto del cuerpo.",
+        "detalle": "Cornejo, Alfredo Victor: participación 0.0%, por debajo del piso estadístico (77.48%) del resto del cuerpo.",
         "senador": "Cornejo, Alfredo Victor"
       },
       {
         "tipo": "outlier_estadistico_participacion",
         "severidad": "baja",
-        "detalle": "Fernández Sagasti, Anabel: participación 51.18%, por debajo del piso estadístico (77.74%) del resto del cuerpo.",
+        "detalle": "Fernández Sagasti, Anabel: participación 54.96%, por debajo del piso estadístico (77.48%) del resto del cuerpo.",
         "senador": "Fernández Sagasti, Anabel"
-      },
-      {
-        "tipo": "outlier_estadistico_participacion",
-        "severidad": "baja",
-        "detalle": "Lewandowski, Marcelo Néstor: participación 74.88%, por debajo del piso estadístico (77.74%) del resto del cuerpo.",
-        "senador": "Lewandowski, Marcelo Néstor"
       }
     ]
   },
