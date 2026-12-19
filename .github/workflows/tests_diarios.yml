@@ -34,7 +34,7 @@ jobs:
         env:
           DATABASE_URL: ""
         run: |
-          pytest tests/test_core_senadores.py tests/test_api_senado.py \
+          pytest tests/test_core_senadores.py tests/test_api_senado.py tests/test_scraper_senadores.py \
             -v \
             --tb=short \
             --junitxml=test-results/unit.xml \
