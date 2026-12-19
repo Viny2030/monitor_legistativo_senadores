@@ -1,0 +1,226 @@
+{
+ "dag": {
+  "nodos": [
+   {
+    "id": "calendario",
+    "observado": true,
+    "descripcion": "Tercio de provincias que renueva en cada fecha"
+   },
+   {
+    "id": "senador",
+    "observado": true,
+    "descripcion": "Rasgos fijos: provincia, edad, estilo"
+   },
+   {
+    "id": "dia",
+    "observado": true,
+    "descripcion": "Temario y clima político de cada sesión"
+   },
+   {
+    "id": "bloque",
+    "observado": true,
+    "descripcion": "Decisión del bloque de no asistir"
+   },
+   {
+    "id": "ultimo_anio",
+    "observado": true,
+    "descripcion": "Último año de mandato (tratamiento)"
+   },
+   {
+    "id": "reeleccion",
+    "observado": false,
+    "descripcion": "Si piensa presentarse de nuevo"
+   },
+   {
+    "id": "campania",
+    "observado": false,
+    "descripcion": "Tiempo dedicado a la campaña en la provincia"
+   },
+   {
+    "id": "salud",
+    "observado": false,
+    "descripcion": "Salud y licencias"
+   },
+   {
+    "id": "ausencia",
+    "observado": true,
+    "descripcion": "No estar en la votación (resultado)"
+   }
+  ],
+  "aristas": [
+   {
+    "origen": "calendario",
+    "destino": "ultimo_anio",
+    "motivo": "Lo fija la renovación por tercios"
+   },
+   {
+    "origen": "ultimo_anio",
+    "destino": "reeleccion",
+    "motivo": "Es cuando se define"
+   },
+   {
+    "origen": "ultimo_anio",
+    "destino": "campania",
+    "motivo": "La campaña cae en ese año"
+   },
+   {
+    "origen": "reeleccion",
+    "destino": "campania",
+    "motivo": "Solo hace campaña quien se presenta"
+   },
+   {
+    "origen": "reeleccion",
+    "destino": "ausencia",
+    "motivo": "Quien no sigue pierde el incentivo a asistir"
+   },
+   {
+    "origen": "campania",
+    "destino": "ausencia",
+    "motivo": "La campaña se hace en la provincia"
+   },
+   {
+    "origen": "senador",
+    "destino": "ausencia",
+    "motivo": "Distancia a Buenos Aires, hábitos"
+   },
+   {
+    "origen": "senador",
+    "destino": "salud",
+    "motivo": "Edad"
+   },
+   {
+    "origen": "salud",
+    "destino": "ausencia",
+    "motivo": "Licencias"
+   },
+   {
+    "origen": "dia",
+    "destino": "ausencia",
+    "motivo": "Hay sesiones con más interés que otras"
+   },
+   {
+    "origen": "dia",
+    "destino": "bloque",
+    "motivo": "Los bloques deciden según el temario"
+   },
+   {
+    "origen": "bloque",
+    "destino": "ausencia",
+    "motivo": "Retirarse o no dar quórum"
+   }
+  ]
+ },
+ "muestra": {
+  "senador_dias": 2366,
+  "ausencia_media": 16.68,
+  "vencimientos": [
+   {
+    "vencimiento": 2017,
+    "dias_antes": 3,
+    "dias_ultimo_anio": 3,
+    "senadores_que_vencen": 23,
+    "senadores_comparacion": 48,
+    "provincias_que_vencen": 8
+   },
+   {
+    "vencimiento": 2019,
+    "dias_antes": 4,
+    "dias_ultimo_anio": 5,
+    "senadores_que_vencen": 24,
+    "senadores_comparacion": 45,
+    "provincias_que_vencen": 8
+   },
+   {
+    "vencimiento": 2025,
+    "dias_antes": 8,
+    "dias_ultimo_anio": 11,
+    "senadores_que_vencen": 21,
+    "senadores_comparacion": 49,
+    "provincias_que_vencen": 8
+   }
+  ]
+ },
+ "potencia": {
+  "desvio_por_azar": 2.997,
+  "minimo_detectable": 8.392,
+  "maximo_aceptado": 10.0,
+  "alcanza": true
+ },
+ "medias": {
+  "no_vencen_antes": 12.92,
+  "no_vencen_ultimo": 18.09,
+  "vencen_antes": 18.85,
+  "vencen_ultimo": 18.34
+ },
+ "efecto": {
+  "n": 2366,
+  "efecto": -6.233,
+  "error_estandar": 2.95,
+  "ic95": [
+   -12.02,
+   -0.4503
+  ]
+ },
+ "mismo_partido_y_dia": {
+  "n": 2366,
+  "efecto": -1.984,
+  "error_estandar": 4.59,
+  "ic95": [
+   -10.98,
+   7.012
+  ]
+ },
+ "sorteo_p": 0.02997,
+ "por_vencimiento": {
+  "2017": {
+   "n": 426,
+   "efecto": -12.35,
+   "error_estandar": 8.265,
+   "ic95": [
+    -28.55,
+    3.849
+   ]
+  },
+  "2019": {
+   "n": 620,
+   "efecto": -4.421,
+   "error_estandar": 6.656,
+   "ic95": [
+    -17.47,
+    8.625
+   ]
+  },
+  "2025": {
+   "n": 1320,
+   "efecto": -5.054,
+   "error_estandar": 4.466,
+   "ic95": [
+    -13.81,
+    3.7
+   ]
+  }
+ },
+ "sin_un_vencimiento": [
+  -7.612,
+  -4.84
+ ],
+ "sin_una_provincia": [
+  -7.748,
+  -4.825
+ ],
+ "cumple": {
+  "potencia": true,
+  "ic": false,
+  "sorteo": true,
+  "mismo_partido_y_dia": false,
+  "sin_un_vencimiento": false,
+  "sin_una_provincia": false
+ },
+ "fallan": [
+  "ic",
+  "mismo_partido_y_dia",
+  "sin_un_vencimiento",
+  "sin_una_provincia"
+ ],
+ "veredicto": "no concluyente"
+}
