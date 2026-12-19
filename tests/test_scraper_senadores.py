@@ -1,5 +1,5 @@
 """
-Tests para scraper_senadores.py
+Tests para scrapers/senadores.py y core/senadores.py
 Cubre todas las funciones principales sin hacer llamadas reales a internet.
 """
 
@@ -82,33 +82,33 @@ def make_mock_response(content, json_data=None, status=200, raise_for_status=Fal
 class TestNormalizarPartido:
 
     def test_normaliza_union_por_la_patria(self):
-        from scraper_senadores import normalizar_partido
+        from scrapers.senadores import normalizar_partido
         assert normalizar_partido("Alianza Unión por la Patria") == "Unión por la Patria"
 
     def test_normaliza_ucr(self):
-        from scraper_senadores import normalizar_partido
+        from scrapers.senadores import normalizar_partido
         assert normalizar_partido("Unión Cívica Radical") == "Unión Cívica Radical"
 
     def test_normaliza_la_libertad_avanza(self):
-        from scraper_senadores import normalizar_partido
+        from scrapers.senadores import normalizar_partido
         assert normalizar_partido("Alianza La Libertad Avanza") == "La Libertad Avanza"
 
     def test_partido_desconocido_devuelve_original(self):
-        from scraper_senadores import normalizar_partido
+        from scrapers.senadores import normalizar_partido
         assert normalizar_partido("Partido Inventado XYZ") == "Partido Inventado XYZ"
 
     def test_none_devuelve_otros(self):
-        from scraper_senadores import normalizar_partido
+        from scrapers.senadores import normalizar_partido
         assert normalizar_partido(None) == "Otros"
 
     def test_string_vacio_devuelve_otros(self):
-        from scraper_senadores import normalizar_partido
+        from scrapers.senadores import normalizar_partido
         # String vacío no matchea ningún alias → devuelve strip() del original
         result = normalizar_partido("")
         assert result == "" or result == "Otros"
 
     def test_case_insensitive(self):
-        from scraper_senadores import normalizar_partido
+        from scrapers.senadores import normalizar_partido
         assert normalizar_partido("FRENTE DE TODOS") == "Unión por la Patria"
 
 
@@ -129,13 +129,13 @@ class TestDeduplicarProvincia:
         ])
 
     def test_no_modifica_provincia_con_3_o_menos(self):
-        from scraper_senadores import deduplicar_provincia
+        from scrapers.senadores import deduplicar_provincia
         df = self._df_base()
         result = deduplicar_provincia(df)
         assert len(result) == 3
 
     def test_descarta_sobrante_cuando_hay_mas_de_2_del_mismo_partido(self):
-        from scraper_senadores import deduplicar_provincia
+        from scrapers.senadores import deduplicar_provincia
         df = self._df_base()
         # Agregar un 4to senador del mismo partido que A y B
         extra = pd.DataFrame([{
@@ -149,7 +149,7 @@ class TestDeduplicarProvincia:
         assert len(ucr) <= 2
 
     def test_conserva_los_mas_recientes(self):
-        from scraper_senadores import deduplicar_provincia
+        from scrapers.senadores import deduplicar_provincia
         df = pd.DataFrame([
             {"nombre": "Antiguo", "provincia": "Mendoza", "partido_normalizado": "UCR",
              "periodoLegal": str({"inicio": "2015-12-10", "fin": "2021-12-10"})},
@@ -175,7 +175,7 @@ class TestScrapingSenado:
     @patch("requests.get")
     def test_retorna_dataframe_con_datos(self, mock_get):
         mock_get.return_value = make_mock_response(HTML_SENADO)
-        from scraper_senadores import scraping_senado_oficial
+        from scrapers.senadores import scraping_senado_oficial
         df = scraping_senado_oficial()
         assert isinstance(df, pd.DataFrame)
         assert len(df) > 0
@@ -183,7 +183,7 @@ class TestScrapingSenado:
     @patch("requests.get")
     def test_columnas_requeridas_presentes(self, mock_get):
         mock_get.return_value = make_mock_response(HTML_SENADO)
-        from scraper_senadores import scraping_senado_oficial
+        from scrapers.senadores import scraping_senado_oficial
         df = scraping_senado_oficial()
         for col in ["nombre", "provincia", "partido", "inicio", "fin", "email"]:
             assert col in df.columns
@@ -191,14 +191,14 @@ class TestScrapingSenado:
     @patch("requests.get")
     def test_sin_tabla_devuelve_dataframe_vacio(self, mock_get):
         mock_get.return_value = make_mock_response(HTML_SIN_TABLA)
-        from scraper_senadores import scraping_senado_oficial
+        from scrapers.senadores import scraping_senado_oficial
         df = scraping_senado_oficial()
         assert df.empty
 
     @patch("requests.get")
     def test_error_de_red_devuelve_dataframe_vacio(self, mock_get):
         mock_get.side_effect = Exception("Timeout")
-        from scraper_senadores import scraping_senado_oficial
+        from scrapers.senadores import scraping_senado_oficial
         df = scraping_senado_oficial()
         assert df.empty
 
@@ -206,7 +206,7 @@ class TestScrapingSenado:
     def test_filtra_solo_vigentes(self, mock_get):
         """Senadores con fin < hoy deben ser descartados."""
         mock_get.return_value = make_mock_response(HTML_SENADO)
-        from scraper_senadores import scraping_senado_oficial, HOY_ISO
+        from scrapers.senadores import scraping_senado_oficial, HOY_ISO
         df = scraping_senado_oficial()
         if not df.empty and "fin" in df.columns:
             assert all(df["fin"] > HOY_ISO)
@@ -218,11 +218,11 @@ class TestScrapingSenado:
 
 class TestObtenerNomina:
 
-    @patch("scraper_senadores.enriquecer_desde_senado", side_effect=lambda df: df)
+    @patch("scrapers.senadores.enriquecer_desde_senado", side_effect=lambda df: df)
     @patch("requests.get")
     def test_retorna_dataframe_con_activos(self, mock_get, mock_enrich):
         mock_get.return_value = make_mock_response("", json_data=SENADORES_API)
-        from scraper_senadores import obtener_nomina, HOY_ISO
+        from scrapers.senadores import obtener_nomina, HOY_ISO
         df = obtener_nomina()
         assert isinstance(df, pd.DataFrame)
         # Todos los retornados deben tener fin > hoy
@@ -230,16 +230,16 @@ class TestObtenerNomina:
             periodo = ast.literal_eval(row["periodoLegal"])
             assert periodo.get("fin", "") > HOY_ISO
 
-    @patch("scraper_senadores.enriquecer_desde_senado", side_effect=lambda df: df)
+    @patch("scrapers.senadores.enriquecer_desde_senado", side_effect=lambda df: df)
     @patch("requests.get")
     def test_columnas_minimas_presentes(self, mock_get, mock_enrich):
         mock_get.return_value = make_mock_response("", json_data=SENADORES_API)
-        from scraper_senadores import obtener_nomina
+        from scrapers.senadores import obtener_nomina
         df = obtener_nomina()
         for col in ["nombre", "provincia", "partido", "partido_normalizado"]:
             assert col in df.columns
 
-    @patch("scraper_senadores.obtener_nomina_fallback")
+    @patch("scrapers.senadores.obtener_nomina_fallback")
     @patch("requests.get")
     def test_usa_fallback_cuando_api_falla(self, mock_get, mock_fallback):
         mock_get.side_effect = Exception("Connection error")
@@ -248,12 +248,12 @@ class TestObtenerNomina:
             "partido": "UCR", "partido_normalizado": "Unión Cívica Radical",
             "rol_provincial": None,
         }])
-        from scraper_senadores import obtener_nomina
+        from scrapers.senadores import obtener_nomina
         df = obtener_nomina()
         assert not df.empty
         mock_fallback.assert_called_once()
 
-    @patch("scraper_senadores.enriquecer_desde_senado", side_effect=lambda df: df)
+    @patch("scrapers.senadores.enriquecer_desde_senado", side_effect=lambda df: df)
     @patch("requests.get")
     def test_descarta_mandatos_vencidos(self, mock_get, mock_enrich):
         """Senadores con fin < HOY_ISO deben ser filtrados."""
@@ -265,7 +265,7 @@ class TestObtenerNomina:
             "foto": None, "email": None, "telefono": None, "redesSociales": None,
         }]
         mock_get.return_value = make_mock_response("", json_data=data_con_vencido)
-        from scraper_senadores import obtener_nomina
+        from scrapers.senadores import obtener_nomina
         df = obtener_nomina()
         assert "VENCIDO, Senador" not in df["nombre"].values
 
@@ -280,7 +280,7 @@ class TestObtenerActas:
     def test_retorna_dataframe_con_actas(self, mock_get):
         actas = [{"id": 1, "fecha": "2025-03-01", "votos": []}]
         mock_get.return_value = make_mock_response("", json_data=actas)
-        from scraper_senadores import obtener_actas
+        from scrapers.senadores import obtener_actas
         df = obtener_actas(2025)
         assert isinstance(df, pd.DataFrame)
         assert len(df) == 1
@@ -288,14 +288,14 @@ class TestObtenerActas:
     @patch("requests.get")
     def test_devuelve_dataframe_vacio_si_falla(self, mock_get):
         mock_get.side_effect = Exception("Timeout")
-        from scraper_senadores import obtener_actas
+        from scrapers.senadores import obtener_actas
         df = obtener_actas(2025)
         assert df.empty
 
     @patch("requests.get")
     def test_url_incluye_anio(self, mock_get):
         mock_get.return_value = make_mock_response("", json_data=[])
-        from scraper_senadores import obtener_actas
+        from scrapers.senadores import obtener_actas
         obtener_actas(2024)
         args, _ = mock_get.call_args
         assert "2024" in args[0]
@@ -316,13 +316,13 @@ class TestCalcularKpis:
         ])
 
     def test_sin_actas_devuelve_kpis_en_cero(self):
-        from scraper_senadores import calcular_kpis
+        from core.senadores import calcular_kpis
         df = calcular_kpis(self._nomina(), pd.DataFrame())
         assert "votos_total" in df.columns
         assert df["votos_total"].sum() == 0
 
     def test_con_actas_calcula_participation_pct(self):
-        from scraper_senadores import calcular_kpis
+        from core.senadores import calcular_kpis
         actas = pd.DataFrame([{
             "id": 1,
             "votos": [
@@ -336,7 +336,7 @@ class TestCalcularKpis:
         assert garcia["votos_afirmativos"] == 1
 
     def test_columnas_kpi_presentes(self):
-        from scraper_senadores import calcular_kpis
+        from core.senadores import calcular_kpis
         df = calcular_kpis(self._nomina(), pd.DataFrame())
         for col in ["votos_total", "votos_afirmativos", "votos_negativos",
                     "abstenciones", "ausencias", "participation_pct"]:
@@ -358,18 +358,18 @@ class TestReporteProvincial:
         ])
 
     def test_retorna_dataframe(self):
-        from scraper_senadores import reporte_provincial
+        from core.senadores import reporte_provincial
         df = reporte_provincial(self._df())
         assert isinstance(df, pd.DataFrame)
 
     def test_columnas_correctas(self):
-        from scraper_senadores import reporte_provincial
+        from core.senadores import reporte_provincial
         df = reporte_provincial(self._df())
         assert "provincia" in df.columns
         assert "senadores" in df.columns
 
     def test_conteo_correcto(self):
-        from scraper_senadores import reporte_provincial
+        from core.senadores import reporte_provincial
         df = reporte_provincial(self._df())
         ba = df[df["provincia"] == "Buenos Aires"]["senadores"].values[0]
         assert ba == 3
@@ -389,24 +389,24 @@ class TestReportePorPartido:
         ])
 
     def test_retorna_dataframe(self):
-        from scraper_senadores import reporte_por_partido
+        from core.senadores import reporte_por_partido
         df = reporte_por_partido(self._df())
         assert isinstance(df, pd.DataFrame)
 
     def test_columnas_correctas(self):
-        from scraper_senadores import reporte_por_partido
+        from core.senadores import reporte_por_partido
         df = reporte_por_partido(self._df())
         for col in ["partido", "bancas", "Mayoría", "Primera Minoría"]:
             assert col in df.columns
 
     def test_bancas_ucr_correctas(self):
-        from scraper_senadores import reporte_por_partido
+        from core.senadores import reporte_por_partido
         df = reporte_por_partido(self._df())
         ucr = df[df["partido"] == "UCR"]["bancas"].values[0]
         assert ucr == 2
 
     def test_ordenado_por_bancas_descendente(self):
-        from scraper_senadores import reporte_por_partido
+        from core.senadores import reporte_por_partido
         df = reporte_por_partido(self._df())
         bancas = df["bancas"].tolist()
         assert bancas == sorted(bancas, reverse=True)
@@ -419,7 +419,7 @@ class TestReportePorPartido:
 class TestAsignarRoles:
 
     def test_asigna_mayoria_y_primera_minoria(self):
-        from scraper_senadores import asignar_roles
+        from scrapers.senadores import asignar_roles
         df = pd.DataFrame([
             {"nombre": "A", "provincia": "Salta", "partido_normalizado": "UCR", "rol_provincial": None},
             {"nombre": "B", "provincia": "Salta", "partido_normalizado": "UCR", "rol_provincial": None},
@@ -431,7 +431,7 @@ class TestAsignarRoles:
         assert "Primera Minoría" in roles
 
     def test_todos_tienen_rol_asignado(self):
-        from scraper_senadores import asignar_roles
+        from scrapers.senadores import asignar_roles
         df = pd.DataFrame([
             {"nombre": "A", "provincia": "Jujuy", "partido_normalizado": "UCR", "rol_provincial": None},
             {"nombre": "B", "provincia": "Jujuy", "partido_normalizado": "PRO", "rol_provincial": None},
@@ -449,7 +449,7 @@ class TestGuardarResultados:
 
     def test_crea_archivos_csv(self, tmp_path, monkeypatch):
         monkeypatch.chdir(tmp_path)
-        from scraper_senadores import guardar_resultados
+        from core.senadores import guardar_resultados
         df_final = pd.DataFrame([{"nombre": "A", "provincia": "Salta"}])
         df_prov = pd.DataFrame([{"provincia": "Salta", "senadores": 1}])
         df_part = pd.DataFrame([{"partido": "UCR", "bancas": 1}])
