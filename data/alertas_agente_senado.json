@@ -1,8 +1,8 @@
 {
-  "generado_en": "2026-12-19T16:00:18.154710+00:00",
+  "generado_en": "2026-12-20T16:13:46.502262+00:00",
   "total_senadores": 73,
   "analisis": {
-    "generado_en": "2026-12-19T16:00:18.154710+00:00",
+    "generado_en": "2026-12-20T16:13:46.502262+00:00",
     "total_hallazgos": 10,
     "por_severidad": {
       "alta": 1,
@@ -36,7 +36,7 @@
       {
         "tipo": "recibo_oficial_desactualizado",
         "severidad": "media",
-        "detalle": "El último recibo oficial leído corresponde a \"Enero 2026\" (353 días atrás). Si hubo un aumento de dieta anunciado por prensa después de ese período, todavía no está reflejado en dieta.json — conviene verificar manualmente contra https://www.senado.gob.ar/prensa/adjunto/descargarArchivo/tipo/Dieta."
+        "detalle": "El último recibo oficial leído corresponde a \"Enero 2026\" (354 días atrás). Si hubo un aumento de dieta anunciado por prensa después de ese período, todavía no está reflejado en dieta.json — conviene verificar manualmente contra https://www.senado.gob.ar/prensa/adjunto/descargarArchivo/tipo/Dieta."
       },
       {
         "tipo": "outlier_estadistico_participacion",
