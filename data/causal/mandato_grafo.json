@@ -1,0 +1,53 @@
+{
+ "pruebas": {
+  "P1_calendario_y_ausencia": {
+   "n": 1048,
+   "efecto": 5.338,
+   "p": 0.04695,
+   "contradicho": false
+  },
+  "P2_calendario_y_bloque": {
+   "n": 632,
+   "efecto": 3.24,
+   "p": 0.003996,
+   "contradicho": true
+  },
+  "P3_bloque_y_ultimo_anio": {
+   "n": 1439,
+   "efecto": -5.193,
+   "p": 0.002997,
+   "contradicho": true
+  }
+ },
+ "contradichas": 2,
+ "muestra": {
+  "senador_dias": 2366,
+  "ausencia_media": 16.68,
+  "vencimientos": [
+   {
+    "vencimiento": 2017,
+    "dias_antes": 3,
+    "dias_ultimo_anio": 3,
+    "senadores_que_vencen": 23,
+    "senadores_comparacion": 48,
+    "provincias_que_vencen": 8
+   },
+   {
+    "vencimiento": 2019,
+    "dias_antes": 4,
+    "dias_ultimo_anio": 5,
+    "senadores_que_vencen": 24,
+    "senadores_comparacion": 45,
+    "provincias_que_vencen": 8
+   },
+   {
+    "vencimiento": 2025,
+    "dias_antes": 8,
+    "dias_ultimo_anio": 11,
+    "senadores_que_vencen": 21,
+    "senadores_comparacion": 49,
+    "provincias_que_vencen": 8
+   }
+  ]
+ }
+}
