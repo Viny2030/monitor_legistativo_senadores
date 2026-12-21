@@ -92,3 +92,10 @@ def test_resultado_publicado_no_nombra_a_nadie():
     from pathlib import Path
     r = json.loads((Path(__file__).resolve().parents[1] / "data" / "causal" / "mandato.json").read_text(encoding="utf-8"))
     assert not {"clave", "nombre", "senador"} & {k for v in r.values() if isinstance(v, dict) for k in v}
+
+
+def test_bloque_es_la_ausencia_de_los_demas_del_partido_ese_dia():
+    from causal import mandato_grafo as g
+    f = lambda c, partido, a: {"dia": "2025-05-01", "clave": c, "partido": partido, "ausente": a}  # noqa: E731
+    d = g.agregar_bloque(pd.DataFrame([f("A", "P", 100.0), f("B", "P", 0.0), f("C", "P", 0.0), f("D", "Q", 100.0), f("E", "Q", 0.0)]))
+    assert d.set_index("clave")["bloque"].dropna().to_dict() == {"A": 0.0, "B": 50.0, "C": 50.0}   # Q tiene 2: sin dato
