@@ -1,0 +1,370 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>User Manual · Legislative Monitor · Argentine Senate</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:14px;scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,sans-serif;font-size:1rem;line-height:1.65;background:#f0f2f5;color:#1a1a2e}
+header{background:linear-gradient(135deg,#1a0a2e 0%,#2d1461 50%,#0d0620 100%);color:#fff;padding:1.4rem 2rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+header .escudo{font-size:2.4rem}
+header h1{font-size:1.35rem;font-weight:700}
+header p{font-size:.875rem;opacity:.85;margin-top:.2rem}
+header nav{margin-left:auto;display:flex;gap:.5rem;flex-wrap:wrap}
+header nav a{color:#fff;text-decoration:none;background:rgba(255,255,255,.18);padding:.4rem 1rem;border-radius:20px;font-size:.82rem;font-weight:600}
+header nav a:hover{background:rgba(255,255,255,.35)}
+header nav a.active{background:rgba(255,255,255,.4);border:1px solid rgba(255,255,255,.6)}
+.nav-interna{position:sticky;top:0;z-index:100;background:#1a0a2e;display:flex;flex-wrap:wrap;border-bottom:3px solid #C9A84C}
+.nav-interna a{color:rgba(255,255,255,.75);text-decoration:none;padding:.55rem 1.1rem;font-size:.8rem;font-weight:600;border-right:1px solid rgba(255,255,255,.1);white-space:nowrap}
+.nav-interna a:hover{background:rgba(255,255,255,.12);color:#fff}
+.nav-interna a.activo{background:rgba(255,255,255,.18);color:#fff;border-bottom:3px solid #C9A84C}
+.disclaimer{background:#fffbeb;border-left:4px solid #C9A84C;padding:.75rem 1.5rem;font-size:.78rem;color:#5a4a00;border-bottom:1px solid #f0e0a0}
+.container{max-width:920px;margin:0 auto;padding:1.5rem}
+.seccion{margin-bottom:2.5rem}
+.seccion h2{font-size:1.1rem;font-weight:800;color:#1a0a2e;padding-bottom:.5rem;border-bottom:3px solid #d0daf0;margin-bottom:1.25rem;display:flex;align-items:center;gap:.5rem}
+.panel{background:#fff;border-radius:10px;border:1px solid #dde2ec;padding:1.25rem 1.4rem;margin-bottom:1rem}
+.panel h3{font-size:.95rem;font-weight:700;color:#334155;margin-bottom:.6rem}
+.panel p{font-size:.85rem;color:#475569;margin-bottom:.5rem;line-height:1.65}
+.panel p:last-child{margin-bottom:0}
+.nav-tabla{width:100%;border-collapse:collapse;font-size:.82rem}
+.nav-tabla th{background:#eef2fb;color:#1a0a2e;font-weight:700;padding:.5rem .8rem;text-align:left;border-bottom:2px solid #c5d0e8}
+.nav-tabla td{padding:.5rem .8rem;border-bottom:1px solid #f0f0f0;vertical-align:top}
+.nav-tabla tr:last-child td{border-bottom:none}
+.nav-tabla tr:nth-child(even){background:#fafbff}
+.nav-tabla a{color:#1a0a2e;font-weight:600;text-decoration:none}
+.nav-tabla a:hover{text-decoration:underline}
+.ind-tabla{width:100%;border-collapse:collapse;font-size:.8rem}
+.ind-tabla th{background:#eef2fb;color:#1a0a2e;font-weight:700;padding:.45rem .7rem;text-align:left;border-bottom:2px solid #c5d0e8}
+.ind-tabla td{padding:.45rem .7rem;border-bottom:1px solid #f0f0f0;vertical-align:top;line-height:1.5}
+.ind-tabla tr:last-child td{border-bottom:none}
+.ind-tabla tr:nth-child(even){background:#fafbff}
+.badge-act{display:inline-block;background:#dcfce7;color:#15803d;border-radius:4px;padding:.1rem .45rem;font-size:.68rem;font-weight:700}
+.badge-est{display:inline-block;background:#fef3c7;color:#92400e;border-radius:4px;padding:.1rem .45rem;font-size:.68rem;font-weight:700}
+.badge-v2{display:inline-block;background:#fdf4ff;color:#7c3aed;border-radius:4px;padding:.1rem .45rem;font-size:.68rem;font-weight:700}
+.steps{list-style:none}
+.step{display:flex;gap:1rem;margin-bottom:1rem;align-items:flex-start}
+.step-num{background:#1a0a2e;color:#fff;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-size:.82rem;font-weight:800;flex-shrink:0;margin-top:.1rem}
+.step-body{flex:1;font-size:.85rem;color:#334155}
+.step-body strong{color:#1a0a2e}
+.tip{background:#f0f9ff;border-left:4px solid #0891b2;border-radius:0 8px 8px 0;padding:.75rem 1rem;font-size:.82rem;color:#0c4a6e;margin:.75rem 0}
+.warn{background:#fffbeb;border-left:4px solid #C9A84C;border-radius:0 8px 8px 0;padding:.75rem 1rem;font-size:.82rem;color:#78350f;margin:.75rem 0}
+.diff-tbl{width:100%;border-collapse:collapse;font-size:.82rem}
+.diff-tbl th{background:#1a0a2e;color:#fff;padding:.5rem .8rem;text-align:left}
+.diff-tbl td{padding:.45rem .8rem;border-bottom:1px solid #f0f0f0;vertical-align:top}
+.diff-tbl tr:nth-child(even){background:#fafbff}
+.diff-tbl tr:last-child td{border-bottom:none}
+.code{background:#1e293b;color:#93c5fd;border-radius:6px;padding:.6rem 1rem;font-family:'Courier New',monospace;font-size:.8rem;margin:.6rem 0;border-left:3px solid #C9A84C;overflow-x:auto}
+.glos-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+@media(max-width:640px){.glos-grid{grid-template-columns:1fr}}
+.glos-item{background:#fff;border-radius:8px;border:1px solid #dde2ec;padding:.7rem .9rem}
+.glos-term{font-size:.8rem;font-weight:800;color:#1a0a2e;font-family:monospace}
+.glos-def{font-size:.76rem;color:#475569;margin-top:.15rem}
+.autor-card{background:#fff;border-radius:12px;border:1px solid #dde2ec;padding:1.25rem 1.4rem;display:flex;gap:1.25rem;align-items:flex-start;flex-wrap:wrap}
+.autor-foto{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#1a0a2e,#2d1461);display:flex;align-items:center;justify-content:center;font-size:2rem;flex-shrink:0;color:#fff;border:3px solid #C9A84C;overflow:hidden}
+.autor-foto img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.autor-info{flex:1;min-width:180px}
+.autor-info h3{font-size:.95rem;font-weight:800;color:#1a0a2e;margin-bottom:.2rem}
+.autor-mail{display:inline-flex;align-items:center;gap:.3rem;background:#f0f4ff;border:1px solid #c5d0e8;border-radius:6px;padding:.25rem .65rem;font-size:.76rem;color:#1a0a2e;font-weight:600;text-decoration:none;margin:.2rem .2rem 0 0}
+.autor-mail:hover{background:#1a0a2e;color:#fff}
+footer{text-align:center;padding:1.25rem;font-size:.75rem;color:#94a3b8;border-top:1px solid #dde2ec;margin-top:2rem}
+footer a{color:#1a0a2e;text-decoration:none;font-weight:600}
+</style>
+</head>
+<body>
+
+<header>
+  <span class="escudo">🏛️</span>
+  <div>
+    <h1>Legislative Monitor · User Manual — Senate</h1>
+    <p>Complete user guide · Version 1.0 · March 2026</p>
+  </div>
+  <nav>
+    <a href="indicadores_senadores.html">🏛️ Roster</a>
+    <a href="indicadores2_senadores.html">📊 Indicators</a>
+    <a href="indicadores_bloques_senadores.html">🔬 By Bloc</a>
+    <a href="nomina_detalle_senadores.html">👥 Detail</a>
+    <a href="metodologia_senadores.html">📚 Methodology</a>
+    <a href="manual_senadores_en.html" class="active">📖 Manual</a>
+    <a href="manual_senadores.html" hreflang="es">ES</a>
+  </nav>
+</header>
+
+<div class="nav-interna">
+  <a href="#intro" class="activo">📖 Introduction</a>
+  <a href="#navegacion">🗺️ Navigation</a>
+  <a href="#indicadores">📐 Indicators</a>
+  <a href="#diferencias">⚖️ vs Deputies</a>
+  <a href="#actualizar">🔄 Updating</a>
+  <a href="#limitaciones">⚠️ Limitations</a>
+  <a href="#glosario">📖 Glossary</a>
+  <a href="#relaciones-en">🕸️ Connections</a>
+  <a href="#contacto">👤 Contact</a>
+</div>
+
+<div class="disclaimer">
+  ⚠️ <strong>Note:</strong> This tool is experimental and academic. The data come from official public sources of the Argentine State. The indicators are algorithmic — they imply no value judgment and no finding of responsibility. The dashboard pages are in Spanish.
+</div>
+
+<div class="container">
+
+  <!-- INTRODUCTION -->
+  <div class="seccion" style="margin-top:1.5rem" id="intro">
+    <h2>📖 What is the Legislative Monitor — Senate?</h2>
+    <div class="panel">
+      <p>The <strong>Legislative Monitor — National Senate</strong> is an open-source analysis tool that measures the composition and performance of the 72 sitting senators. It organises <strong>12 indicators in 4 dimensions</strong>: Costs and Inputs, Process Efficiency, Performance and Quality, and Transparency and Data.</p>
+      <p>It complements the <a href="https://legislativo.ecosistematransparencia.com.ar/dashboard/indicadores_diputados.html" style="color:#1a0a2e;font-weight:600">Deputies Monitor</a>. Together they cover both chambers of the National Congress.</p>
+    </div>
+    <div class="panel" style="background:linear-gradient(135deg,#f5f0ff,#fff8e8);border-left:4px solid #1a0a2e">
+      <h3>🏛️ The Senate in 3 key facts</h3>
+      <p><strong>72 senators</strong> — 3 for each province and the Autonomous City of Buenos Aires, directly elected. 2 seats go to the most voted party, 1 to the runner-up (2+1 system).</p>
+      <p><strong>6-year term</strong> — longer than the deputies' term. A third is renewed every 2 years. In 2025 Group III was renewed (8 provinces, 24 seats).</p>
+      <p><strong>Structured open data</strong> — the Senate publishes its roster in JSON and Excel at senado.gob.ar/DatosAbiertos, which makes it Argentina's most transparent legislative body in terms of open data.</p>
+    </div>
+  </div>
+
+  <!-- NAVIGATION -->
+  <div class="seccion" id="navegacion">
+    <h2>🗺️ How to navigate the dashboard</h2>
+    <div class="panel">
+      <h3>Dashboard files</h3>
+      <table class="nav-tabla">
+        <thead><tr><th>File</th><th>Content</th><th>When to use it</th></tr></thead>
+        <tbody>
+          <tr><td><a href="indicadores_senadores.html">🏛️ Roster</a></td><td>Full roster with search, composition by bloc and province, 12 indicators, author and donation</td><td>Main entry point. To see the composition and the key indicators</td></tr>
+          <tr><td><a href="indicadores2_senadores.html">📊 Indicators</a></td><td>All chamber and bloc indicators with real 2025 data, table by bloc, rankings</td><td>For an in-depth analysis of each indicator, with formulas and sources</td></tr>
+          <tr><td><a href="indicadores_bloques_senadores.html">🔬 By Bloc</a></td><td>Sortable comparison table, 4 rankings, chamber indicators as cards</td><td>To compare blocs with each other</td></tr>
+          <tr><td><a href="nomina_detalle_senadores.html">👥 Detail</a></td><td>Individual cards with 8 active indicators, bloc/province filters, card/list view</td><td>To look up a specific senator or filter by bloc/province</td></tr>
+          <tr><td><a href="metodologia_senadores.html">📚 Methodology</a></td><td>Institutional framework, differences with Deputies, formulas, sources, bibliography</td><td>To understand the theoretical basis of the indicators</td></tr>
+          <tr><td><a href="manual_senadores_en.html">📖 Manual</a></td><td>This guide</td><td>To learn how to use the monitor</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="panel">
+      <h3>Visual difference from the Deputies Monitor</h3>
+      <p>The Senate Monitor header is <strong>dark purple</strong> instead of the dark blue of Deputies — so you can tell at a glance which chamber each page belongs to.</p>
+      <div class="tip">💡 All files are designed to work without a server — just open the HTML in your browser from your computer.</div>
+    </div>
+  </div>
+
+  <!-- INDICATORS -->
+  <div class="seccion" id="indicadores">
+    <h2>📐 How to read the indicators</h2>
+
+    <div class="panel">
+      <h3>Status of each indicator</h3>
+      <div style="display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:.5rem">
+        <div><span class="badge-act">✓ activo</span> <span style="font-size:.8rem;color:#475569">— active: real figure computed from official 2025 sources</span></div>
+        <div><span class="badge-est">⚠ estimación</span> <span style="font-size:.8rem;color:#475569">— estimate: partial value, exact figure pending integration</span></div>
+        <div><span class="badge-v2">🔜 v2.0</span> <span style="font-size:.8rem;color:#475569">— planned for future versions</span></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Composition indicators — computed in real time</h3>
+      <table class="ind-tabla">
+        <thead><tr><th>Code</th><th>Name</th><th>How to read it</th></tr></thead>
+        <tbody>
+          <tr><td><strong>NEP</strong></td><td>Effective Number of Parties</td><td>How many "effective" blocs there are, weighted by size. With LLA and Justicialista tied at 21, the Senate's NEP is lower than that of Deputies — power is more concentrated.</td></tr>
+          <tr><td><strong>IF</strong></td><td>Fragmentation (Rae)</td><td>Ranges from 0 (monopoly) to 1 (maximum dispersion). The 2+1 system concentrates more power in the two largest blocs than the proportional D'Hondt method used for Deputies.</td></tr>
+          <tr><td><strong>IRB</strong></td><td>Renewal by Thirds</td><td>In 2025, 33.3% was renewed (24 seats). The National Constitution guarantees periodic renewal to balance continuity and new representation.</td></tr>
+          <tr><td><strong>IRG</strong></td><td>Geographic Representation</td><td>The Senate is egalitarian: IRG=1 for every province. But this creates a demographic distortion — Tierra del Fuego (~180k inhabitants) has the same number of seats as Buenos Aires (~18M inhabitants).</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="panel">
+      <h3>Chamber indicators — real 2025 data</h3>
+      <table class="ind-tabla">
+        <thead><tr><th>Code</th><th>2025 value</th><th>How to read it</th></tr></thead>
+        <tbody>
+          <tr><td><strong>CRC</strong></td><td>$5,710/inhab. (2026)</td><td>Yearly cost of the Senate for each Argentine citizen. In 2026 the Senate's current appropriation equals 90% of that of the Chamber of Deputies.</td></tr>
+          <tr><td><strong>RLS</strong></td><td>72.7%</td><td>8 of 11 ordinary laws were substantive. The most notable fact of 2025: 3 historic veto overrides that reversed presidential vetoes (universities, pensions, moratorium).</td></tr>
+          <tr><td><strong>COLS</strong></td><td>$14,691 million/law (2025)</td><td>With 13 laws (a 10-year low), the cost per law reached an all-time high. More laws = lower COLS = higher legislative productivity.</td></tr>
+          <tr><td><strong>ECO</strong></td><td>3/3 veto overrides</td><td>In 2025 the Senate exercised effective oversight with 3/3 successful overrides and the rejection of 2 Supreme Court nominations (Lijo and García-Mansilla).</td></tr>
+          <tr><td><strong>IAD</strong></td><td>4/5</td><td>The best IAD in the Argentine legislative system. Same-day transcripts + JSON + Excel available. No real-time API yet (which would give 5/5).</td></tr>
+          <tr><td><strong>TVD</strong></td><td>~98%</td><td>Accuracy of the roster checked against the official JSON. Higher than Deputies (~97%) thanks to the Senate's structured open data.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- DIFFERENCES WITH DEPUTIES -->
+  <div class="seccion" id="diferencias">
+    <h2>⚖️ Key differences from the Deputies Monitor</h2>
+    <div class="panel">
+      <table class="diff-tbl">
+        <thead><tr><th>Aspect</th><th>Senate Monitor</th><th>Deputies Monitor</th></tr></thead>
+        <tbody>
+          <tr><td>Header colour</td><td>Dark purple</td><td>Dark blue</td></tr>
+          <tr><td>Senators/Deputies</td><td>72</td><td>257</td></tr>
+          <tr><td>Representation</td><td>By province (equal)</td><td>Proportional to population</td></tr>
+          <tr><td>Term</td><td>6 years</td><td>4 years</td></tr>
+          <tr><td>Renewal</td><td>Thirds (33%)</td><td>Halves (50%)</td></tr>
+          <tr><td>IRB 2025</td><td>33.3% (Group III)</td><td>~49.8% (half)</td></tr>
+          <tr><td>IRG</td><td>Egalitarian (3/prov.)</td><td>Proportional (distorted)</td></tr>
+          <tr><td>NEP</td><td>Lower (2 blocs dominate)</td><td>Higher (~6.4 blocs)</td></tr>
+          <tr><td>IAD</td><td>4/5 (JSON + Excel)</td><td>3/5 (PDF + HTML only)</td></tr>
+          <tr><td>TVD</td><td>~98%</td><td>~97%</td></tr>
+          <tr><td>Roster source</td><td>Official DatosAbiertos JSON</td><td>HTML scraping of the Chamber of Deputies</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- UPDATING -->
+  <div class="seccion" id="actualizar">
+    <h2>🔄 How to update the data</h2>
+    <div class="panel">
+      <h3>Roster from the Senate's official JSON</h3>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div class="step-body"><strong>Download the updated JSON</strong><div class="code">https://www.senado.gob.ar/micrositios/DatosAbiertos/ExportarListadoSenadores/json</div></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-body"><strong>Replace the SENADORES array</strong> in all HTML files with the new data from the JSON.</div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-body"><strong>Reload the browser</strong> — the NEP, IF and IRB indicators are recalculated automatically.</div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-body"><strong>Push to GitHub</strong><div class="code">git add . && git commit -m "Roster update [date]" && git push origin main</div></div></div>
+      </div>
+      <div class="tip">💡 The Senate's official JSON is the most reliable and up-to-date source. Unlike Deputies, it needs no scraping — the data come structured.</div>
+    </div>
+
+    <div class="panel">
+      <h3>Recommended frequency</h3>
+      <table class="ind-tabla">
+        <thead><tr><th>Data</th><th>Frequency</th><th>When</th></tr></thead>
+        <tbody>
+          <tr><td>Senator roster</td><td>Per third</td><td>December of odd years (2025, 2027, 2029…)</td></tr>
+          <tr><td>Bloc changes</td><td>Monthly</td><td>Arrivals, departures, mergers or splits of blocs</td></tr>
+          <tr><td>CRC / COLS</td><td>Yearly</td><td>Budget approval (December)</td></tr>
+          <tr><td>RLS / ECO</td><td>Yearly</td><td>End-of-year legislative review (November)</td></tr>
+          <tr><td>IAP</td><td>Quarterly</td><td>With each execution PDF at senado.gob.ar/administrativo/partida</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- LIMITATIONS -->
+  <div class="seccion" id="limitaciones">
+    <h2>⚠️ Limitations and pending work</h2>
+    <div class="panel">
+      <h3>Current version (v1.0)</h3>
+      <p>It covers <strong>composition and representativeness</strong> only. Activity indicators for each senator (own attendance, own bills, individual votes) require integration with the <strong>SIL — Legislative Information System</strong>, planned for v1.1.</p>
+    </div>
+    <div class="panel">
+      <h3>Indicators pending integration</h3>
+      <table class="ind-tabla">
+        <thead><tr><th>Indicator</th><th>Requires</th><th>Version</th></tr></thead>
+        <tbody>
+          <tr><td>NAPE — Individual attendance</td><td>Structured Senate statistics</td><td>v1.1 — Q2 2026</td></tr>
+          <tr><td>TPMP — Bill maturation</td><td>SIL API</td><td>v1.1 — Q2 2026</td></tr>
+          <tr><td>ITC — Committee work</td><td>Minutes of committee meetings</td><td>v1.1 — Q2 2026</td></tr>
+          <tr><td>RPS — Staff professionalisation</td><td>Permanent/temporary staff breakdown from HR</td><td>v1.1 — Q2 2026</td></tr>
+          <tr><td>ECO — Full Auditor General data</td><td>Budget Office + Accounts Review Committee</td><td>v2.0 — Q3 2026</td></tr>
+          <tr><td>IPCV — Citizen participation</td><td>Interactive citizen module</td><td>v2.0 — Q3 2026</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="panel">
+      <h3>Known methodological limitations</h3>
+      <p><strong>NEP and IF:</strong> they treat all blocs as separate entities without considering coalition agreements. In the 2025 Senate there are frequent tactical pacts between LLA, UCR and provincial blocs that these indices do not capture.</p>
+      <p><strong>IRG:</strong> equal representation of 3/province is constitutionally correct but creates marked demographic distortions. Tierra del Fuego (~180k inhabitants) carries the same weight as Buenos Aires (~18M inhabitants).</p>
+      <p><strong>CRC and COLS:</strong> official Open Budget data (Ministry of Economy, service 312, Senate): CRC uses the current 2026 appropriation ($268,356 million as of 02/12/2026) and COLS the amount accrued in 2025 ($190,984 million).</p>
+    </div>
+  </div>
+
+  <!-- GLOSSARY -->
+  <div class="seccion" id="glosario">
+    <h2>📖 Quick glossary</h2>
+    <div class="glos-grid">
+      <div class="glos-item"><div class="glos-term">2+1 system</div><div class="glos-def">The most voted party gets 2 seats, the second gets 1. It guarantees minority representation in every province.</div></div>
+      <div class="glos-item"><div class="glos-term">Quorum</div><div class="glos-def">37 senators — an absolute majority of 72. Without quorum the Senate cannot sit or vote.</div></div>
+      <div class="glos-item"><div class="glos-term">Veto override (insistencia)</div><div class="glos-def">When the Executive vetoes a law, each Chamber can override with 2/3. In 2025 the Senate overrode successfully 3 times — an unprecedented event.</div></div>
+      <div class="glos-item"><div class="glos-term">Advice and consent (acuerdo)</div><div class="glos-def">The Senate gives the Executive its consent to appoint Supreme Court justices, ambassadors and other officials. In 2025 it rejected the nominations of Lijo and García-Mansilla.</div></div>
+      <div class="glos-item"><div class="glos-term">Renewal by thirds</div><div class="glos-def">Every 2 years 8 provinces are renewed (~24 seats). In 2025: Group III. In 2027: Group I. In 2029: Group II.</div></div>
+      <div class="glos-item"><div class="glos-term">Group III (2025-2031)</div><div class="glos-def">City of Buenos Aires, Chaco, Entre Ríos, Neuquén, Río Negro, Salta, Santiago del Estero, Tierra del Fuego.</div></div>
+      <div class="glos-item"><div class="glos-term">NEP</div><div class="glos-def">Effective Number of Parties — how many "real" blocs there are, weighted by size. Lower in the Senate than in Deputies.</div></div>
+      <div class="glos-item"><div class="glos-term">IF</div><div class="glos-def">Rae Fragmentation Index — dispersion of power among blocs (0 to 1).</div></div>
+      <div class="glos-item"><div class="glos-term">CRC</div><div class="glos-def">Cost of the Senate per inhabitant/year — current 2026 appropriation $268,356 million / 47M inhabitants ≈ $5,710.</div></div>
+      <div class="glos-item"><div class="glos-term">RLS</div><div class="glos-def">72.7% of 2025 laws were real public policy (substantive). Not counting the 3 veto overrides.</div></div>
+      <div class="glos-item"><div class="glos-term">IAD 4/5</div><div class="glos-def">Same-day transcripts + JSON + Excel as open data. The best score in the Argentine legislative system.</div></div>
+      <div class="glos-item"><div class="glos-term">DA 3/2025</div><div class="glos-def">Administrative Decision that extended the 2023 budget to fiscal year 2025 because no new one was approved.</div></div>
+      <div class="glos-item"><div class="glos-term">SIL</div><div class="glos-def">Legislative Information System — official database of bills and votes. Required for individual indicators (v1.1).</div></div>
+      <div class="glos-item"><div class="glos-term">OPC</div><div class="glos-def">Congressional Budget Office — independent technical body for budget analysis.</div></div>
+    </div>
+  </div>
+
+<div id="red-votos-en" class="seccion">
+  <h2>🕸️ Vote-agreement network</h2>
+  <p>This is the site's <strong>information</strong> graph (the <a href="red_votos.html?lang=en">Red de votos</a> page). Each node is a senator, shown with their name and the colour of their bloc. Each line joins them with the colleagues they voted the same way as most often in this year's roll-call votes; by default the 3 most similar (2, 3 or 5 can be chosen). <strong>Gold lines</strong> cross bloc boundaries: they show who votes alike despite belonging to different blocs.</p>
+  <ul>
+    <li><strong>Agreement</strong> between two legislators = votes in which both cast the same vote (yes, no or abstention) ÷ votes in which both voted. Absences do not count and at least 20 shared votes are required.</li>
+    <li>Clicking a node shows their bloc, votes cast, how often they agree with their own bloc and with the others, and which member of another bloc they agree with most. The "Highest cross-bloc agreement" list jumps to each pair.</li>
+    <li>"Fuera de la nómina actual" (grey) are members who voted this year but have since left the chamber.</li>
+    <li>Source: ArgentinaDatos roll-call records (the 168 roll-call votes of 2026, 76 senators as of 07/11/2026). It is recomputed daily. ES / EN button to switch language.</li>
+  </ul>
+  <p><strong>How to read it:</strong> blocs form compact clusters; legislators sitting between two clusters, or joined by gold lines, often vote with another bloc. Voting the same way is descriptive: it implies neither a formal agreement nor anything improper.</p>
+</div>
+
+<div id="funcionamiento-en" class="seccion">
+  <h2>⚙️ How this site works</h2>
+  <p><strong>Workflow</strong> graph: where the site gets its data, which automated processes transform it, where it is stored and what it publishes. Every node carries its name; click one to see where it gets data from and what it feeds.</p>
+  <iframe class="grafo-func" src="https://mapa.ecosistematransparencia.com.ar/funcionamiento?sitio=senadores&amp;embed=1&amp;lang=en" title="How this site works" loading="lazy" style="width:100%;height:640px;border:1px solid #cbd5e1;border-radius:10px;background:#fff"></iframe>
+  <p style="font-size:.85em"><a href="https://mapa.ecosistematransparencia.com.ar/funcionamiento?sitio=senadores&amp;lang=en" target="_blank" rel="noopener">Open full screen ↗</a></p>
+</div>
+
+<div id="relaciones-en" class="seccion">
+  <h2>🕸️ How this site connects to the rest of the ecosystem</h2>
+  <p>This site is part of the <strong>Transparency Ecosystem</strong>: eleven monitors that query each other. Below, which sites it exchanges data with (<em>uses →</em> = takes data from that site; <em>← used by</em> = that site takes data from this one) and which official sources feed it. The graph is interactive: click any site to see its profile.</p>
+  <iframe src="https://mapa.ecosistematransparencia.com.ar/grafo?embed=1&amp;nodo=senadores&amp;lang=en" title="How this site connects to the rest of the ecosystem" loading="lazy"
+          style="width:100%;height:560px;border:1px solid #cbd5e1;border-radius:10px;background:#fff"></iframe>
+  <p style="font-size:.85em"><a href="https://mapa.ecosistematransparencia.com.ar/grafo?lang=en" target="_blank" rel="noopener">Open the full graph ↗</a></p>
+  <h3>Connections</h3>
+  <ul><li><strong>← used by Monitor IRI</strong>: Pulls the senators roster and average participation.</li><li><strong>uses → Diputados</strong>: Cross navigation: “Deputies” button.</li><li><strong>← used by Mapa</strong>: Link and live status of the site.</li></ul>
+  <h3>Official sources</h3>
+  <ul><li>National Senate (roster, transcripts, salary receipt)</li><li>ArgentinaDatos (API)</li><li>Open Budget (SAF 312)</li></ul>
+  <p style="font-size:.85em">Every connection in detail, and how figures are cross-checked between sites: <a href="https://mapa.ecosistematransparencia.com.ar/en/manual#conexiones" target="_blank" rel="noopener">mapa.ecosistematransparencia.com.ar/en/manual#conexiones</a></p>
+</div>
+
+  <div class="seccion" id="contacto">
+    <h2>👤 Author and contact</h2>
+    <div class="autor-card">
+      <div class="autor-foto">
+        <img src="../foto.jpg" alt="Vicente H. Monteverde"
+             onerror="this.style.display='none';this.parentElement.textContent='👤'">
+      </div>
+      <div class="autor-info">
+        <h3>Ph.D. Vicente Humberto Monteverde</h3>
+        <p style="font-size:.82rem;color:#475569;font-style:italic;margin-bottom:.5rem">PhD in Economics · Researcher in political economy and corruption</p>
+        <p style="font-size:.8rem;color:#334155;margin-bottom:.6rem">Author of the theory of <strong>Regressive Income Transfer</strong> and developer of the algorithm applied to the analysis of public procurement. Publications in <em>Journal of Financial Crime</em> (Emerald Publishing). Adviser on transparency and algorithmic auditing of public spending.</p>
+        <div>
+          <a class="autor-mail" href="mailto:vhmonte@retina.ar">✉️ vhmonte@retina.ar</a>
+          <a class="autor-mail" href="mailto:viny01958@gmail.com">✉️ viny01958@gmail.com</a>
+          <a class="autor-mail" href="https://github.com/Viny2030/monitor_legistativo_senadores" target="_blank">💻 GitHub</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  Legislative Monitor — National Senate · Version 1.0 · March 2026<br>
+  <a href="indicadores_senadores.html">🏛️ Roster</a> ·
+  <a href="indicadores2_senadores.html">📊 Indicators</a> ·
+  <a href="indicadores_bloques_senadores.html">🔬 By Bloc</a> ·
+  <a href="nomina_detalle_senadores.html">👥 Detail</a> ·
+  <a href="metodologia_senadores.html">📚 Methodology</a> ·
+  <a href="https://github.com/Viny2030/monitor_legistativo_senadores" target="_blank">GitHub</a> ·
+  Data: <a href="https://www.senado.gob.ar" target="_blank">senado.gob.ar</a>
+</footer>
+
+<script>
+// Ajusta el alto de los grafos de funcionamiento incrustados (los informa el Mapa).
+window.addEventListener('message', e => {
+  if (e.origin !== 'https://mapa.ecosistematransparencia.com.ar' || !e.data || !e.data.grafoAltura) return;
+  document.querySelectorAll('iframe.grafo-func').forEach(f => {
+    if (f.contentWindow === e.source) f.style.height = (e.data.grafoAltura + 4) + 'px';
+  });
+});
+</script>
+</body>
+</html>
