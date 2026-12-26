@@ -1162,7 +1162,7 @@ async function cargarDatos() {
 // ─── Fallback con datos del CSV del 26/03/2026 ───────────────────────────────
 function usarFallback() {
 // FALLBACK:START
-  // Datos generados automáticamente el 2026-12-25 — no editar a mano
+  // Datos generados automáticamente el 2026-12-26 — no editar a mano
   PARTIDOS_DATA =   [
     { partido:"Unión por la Patria", bancas:22, participation_pct:91.4, 'Mayoría':10, 'Primera Minoría':12, votos_afirmativos:2037, votos_negativos:2803, abstenciones:24 },
     { partido:"La Libertad Avanza", bancas:19, participation_pct:93.2, 'Mayoría':16, 'Primera Minoría':3, votos_afirmativos:4050, votos_negativos:216, abstenciones:20 },
@@ -1170,10 +1170,10 @@ function usarFallback() {
     { partido:"Fuerza Patria", bancas:4, participation_pct:95.2, 'Mayoría':2, 'Primera Minoría':2, votos_afirmativos:303, votos_negativos:615, abstenciones:4 },
     { partido:"Alianza por Santa Cruz", bancas:2, participation_pct:92.2, 'Mayoría':2, 'Primera Minoría':0, votos_afirmativos:246, votos_negativos:198, abstenciones:2 },
     { partido:"Eco + Vamos Corrientes", bancas:2, participation_pct:98.6, 'Mayoría':2, 'Primera Minoría':0, votos_afirmativos:459, votos_negativos:18, abstenciones:0 },
-    { partido:"Partido Renovador Federal", bancas:2, participation_pct:98.6, 'Mayoría':2, 'Primera Minoría':0, votos_afirmativos:449, votos_negativos:26, abstenciones:2 },
-    { partido:"Frente Renovador de la Concordia-Innovación Federal", bancas:2, participation_pct:100.0, 'Mayoría':2, 'Primera Minoría':0, votos_afirmativos:470, votos_negativos:14, abstenciones:0 },
-    { partido:"Frente Cívico por Santiago", bancas:2, participation_pct:88.0, 'Mayoría':2, 'Primera Minoría':0, votos_afirmativos:164, votos_negativos:260, abstenciones:2 },
     { partido:"Frente Cambia Mendoza", bancas:2, participation_pct:45.5, 'Mayoría':2, 'Primera Minoría':0, votos_afirmativos:211, votos_negativos:9, abstenciones:0 },
+    { partido:"Frente Cívico por Santiago", bancas:2, participation_pct:88.0, 'Mayoría':2, 'Primera Minoría':0, votos_afirmativos:164, votos_negativos:260, abstenciones:2 },
+    { partido:"Frente Renovador de la Concordia-Innovación Federal", bancas:2, participation_pct:100.0, 'Mayoría':2, 'Primera Minoría':0, votos_afirmativos:470, votos_negativos:14, abstenciones:0 },
+    { partido:"Partido Renovador Federal", bancas:2, participation_pct:98.6, 'Mayoría':2, 'Primera Minoría':0, votos_afirmativos:449, votos_negativos:26, abstenciones:2 },
     { partido:"Fuerza Entre Ríos", bancas:1, participation_pct:85.1, 'Mayoría':0, 'Primera Minoría':1, votos_afirmativos:64, votos_negativos:140, abstenciones:2 },
     { partido:"Hacemos por Córdoba", bancas:1, participation_pct:65.7, 'Mayoría':0, 'Primera Minoría':1, votos_afirmativos:115, votos_negativos:24, abstenciones:20 },
     { partido:"Primero Los Salteños", bancas:1, participation_pct:97.1, 'Mayoría':0, 'Primera Minoría':1, votos_afirmativos:210, votos_negativos:23, abstenciones:2 },
@@ -1194,8 +1194,8 @@ function usarFallback() {
     { provincia:"San Juan", senadores:3, participation_pct:96.7, votos_total:726, partidos:"La Libertad Avanza / Unión por la Patria", 'Mayoría':2, 'Primera Minoría':1 },
     { provincia:"Santa Cruz", senadores:3, participation_pct:94.5, votos_total:726, partidos:"Alianza por Santa Cruz / Unión por la Patria", 'Mayoría':2, 'Primera Minoría':1 },
     { provincia:"Ciudad Autónoma de Buenos Aires", senadores:3, participation_pct:94.5, votos_total:726, partidos:"Fuerza Patria / La Libertad Avanza", 'Mayoría':2, 'Primera Minoría':1 },
-    { provincia:"Entre Ríos", senadores:3, participation_pct:93.9, votos_total:726, partidos:"Fuerza Entre Ríos / La Libertad Avanza", 'Mayoría':2, 'Primera Minoría':1 },
     { provincia:"La Pampa", senadores:3, participation_pct:93.9, votos_total:726, partidos:"Unión Cívica Radical / Unión por la Patria", 'Mayoría':2, 'Primera Minoría':1 },
+    { provincia:"Entre Ríos", senadores:3, participation_pct:93.9, votos_total:726, partidos:"Fuerza Entre Ríos / La Libertad Avanza", 'Mayoría':2, 'Primera Minoría':1 },
     { provincia:"Catamarca", senadores:3, participation_pct:92.6, votos_total:726, partidos:"Unión Cívica Radical / Unión por la Patria", 'Mayoría':2, 'Primera Minoría':1 },
     { provincia:"Santa Fe", senadores:3, participation_pct:92.4, votos_total:726, partidos:"Unión Cívica Radical / Unión por la Patria", 'Mayoría':2, 'Primera Minoría':1 },
     { provincia:"Chubut", senadores:3, participation_pct:90.9, votos_total:725, partidos:"Unión Cívica Radical / Unión por la Patria", 'Mayoría':2, 'Primera Minoría':1 },
@@ -1207,7 +1207,7 @@ function usarFallback() {
     { provincia:"Mendoza", senadores:3, participation_pct:48.6, votos_total:484, partidos:"Frente Cambia Mendoza / Unión por la Patria", 'Mayoría':2, 'Primera Minoría':1 }
   ];
 
-  // FALLBACK: 73 senadores reales (CSV 2026-12-25) — usado cuando la API no responde
+  // FALLBACK: 73 senadores reales (CSV 2026-12-26) — usado cuando la API no responde
   SENADORES_DATA =   [
     { id:546, nombre:"Abad, Maximiliano", provincia:"Buenos Aires", partido:"Unión Cívica Radical", rol_provincial:"Primera Minoría", participation_pct:93.39, votos_afirmativos:194, votos_negativos:30, ausencias:16, abstenciones:2, votos_total:242, foto:"https://api.argentinadatos.com/static/senado/senadores/546.gif", email:null, telefono:null, fuente:'fallback' },
     { id:545, nombre:"De Pedro, Eduardo Enrique", provincia:"Buenos Aires", partido:"Unión por la Patria", rol_provincial:"Mayoría", participation_pct:92.15, votos_afirmativos:68, votos_negativos:154, ausencias:19, abstenciones:1, votos_total:242, foto:"https://api.argentinadatos.com/static/senado/senadores/545.gif", email:null, telefono:null, fuente:'fallback' },
