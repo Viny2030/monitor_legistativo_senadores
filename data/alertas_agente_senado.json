@@ -1,32 +1,15 @@
 {
-  "generado_en": "2026-12-26T16:52:24.050416+00:00",
-  "total_senadores": 73,
+  "generado_en": "2026-12-27T17:23:19.949490+00:00",
+  "total_senadores": 72,
   "analisis": {
-    "generado_en": "2026-12-26T16:52:24.050416+00:00",
-    "total_hallazgos": 10,
+    "generado_en": "2026-12-27T17:23:19.949490+00:00",
+    "total_hallazgos": 6,
     "por_severidad": {
-      "alta": 1,
-      "media": 4,
-      "baja": 5
+      "alta": 0,
+      "media": 2,
+      "baja": 4
     },
     "hallazgos": [
-      {
-        "tipo": "participacion_critica",
-        "severidad": "alta",
-        "detalle": "Cornejo, Alfredo Victor (Frente Cambia Mendoza, Mendoza): participación 0.0%.",
-        "senador": "Cornejo, Alfredo Victor"
-      },
-      {
-        "tipo": "composicion_incompleta",
-        "severidad": "media",
-        "detalle": "La nómina tiene 73 senadores (esperado 72) — revisar si es un problema de scraping o un cambio real de composición."
-      },
-      {
-        "tipo": "provincia_incompleta",
-        "severidad": "media",
-        "detalle": "La Rioja: 4 senador(es) registrado(s) (esperado 3) — posible dato faltante en la fuente (argentinadatos.com).",
-        "provincia": "La Rioja"
-      },
       {
         "tipo": "participacion_critica",
         "severidad": "media",
@@ -36,37 +19,31 @@
       {
         "tipo": "recibo_oficial_desactualizado",
         "severidad": "media",
-        "detalle": "El último recibo oficial leído corresponde a \"Enero 2026\" (360 días atrás). Si hubo un aumento de dieta anunciado por prensa después de ese período, todavía no está reflejado en dieta.json — conviene verificar manualmente contra https://www.senado.gob.ar/prensa/adjunto/descargarArchivo/tipo/Dieta."
+        "detalle": "El último recibo oficial leído corresponde a \"Enero 2026\" (361 días atrás). Si hubo un aumento de dieta anunciado por prensa después de ese período, todavía no está reflejado en dieta.json — conviene verificar manualmente contra https://www.senado.gob.ar/prensa/adjunto/descargarArchivo/tipo/Dieta."
       },
       {
         "tipo": "outlier_estadistico_participacion",
         "severidad": "baja",
-        "detalle": "Vigo, Alejandra María: participación 65.7%, por debajo del piso estadístico (77.48%) del resto del cuerpo.",
+        "detalle": "Vigo, Alejandra María: participación 65.7%, por debajo del piso estadístico (79.04%) del resto del cuerpo.",
         "senador": "Vigo, Alejandra María"
       },
       {
         "tipo": "outlier_estadistico_participacion",
         "severidad": "baja",
-        "detalle": "Pagotto, Juan Carlos: participación 49.59%, por debajo del piso estadístico (77.48%) del resto del cuerpo.",
-        "senador": "Pagotto, Juan Carlos"
-      },
-      {
-        "tipo": "outlier_estadistico_participacion",
-        "severidad": "baja",
-        "detalle": "López, Claudia Cecilia: participación 38.84%, por debajo del piso estadístico (77.48%) del resto del cuerpo.",
+        "detalle": "López, Claudia Cecilia: participación 38.84%, por debajo del piso estadístico (79.04%) del resto del cuerpo.",
         "senador": "López, Claudia Cecilia"
       },
       {
         "tipo": "outlier_estadistico_participacion",
         "severidad": "baja",
-        "detalle": "Cornejo, Alfredo Victor: participación 0.0%, por debajo del piso estadístico (77.48%) del resto del cuerpo.",
-        "senador": "Cornejo, Alfredo Victor"
+        "detalle": "Fernández Sagasti, Anabel: participación 54.96%, por debajo del piso estadístico (79.04%) del resto del cuerpo.",
+        "senador": "Fernández Sagasti, Anabel"
       },
       {
         "tipo": "outlier_estadistico_participacion",
         "severidad": "baja",
-        "detalle": "Fernández Sagasti, Anabel: participación 54.96%, por debajo del piso estadístico (77.48%) del resto del cuerpo.",
-        "senador": "Fernández Sagasti, Anabel"
+        "detalle": "Lewandowski, Marcelo Néstor: participación 78.1%, por debajo del piso estadístico (79.04%) del resto del cuerpo.",
+        "senador": "Lewandowski, Marcelo Néstor"
       }
     ]
   },
