@@ -229,7 +229,8 @@ def scraping_senado_oficial() -> pd.DataFrame:
             contacto = cols[5].get_text(separator="\n", strip=True) if len(cols) > 5 else ""
             email = next((l.strip() for l in contacto.split("\n") if "@" in l), "")
             registros.append({
-                "nombre":   cols[1].get_text(strip=True),
+                # La celda parte apellido y nombre en varias líneas
+                "nombre":   " ".join(cols[1].get_text(" ", strip=True).split()),
                 "provincia": cols[2].get_text(strip=True),
                 "partido":  cols[3].get_text(strip=True),
                 "inicio":   inicio,
@@ -363,7 +364,13 @@ def obtener_nomina(guardar_csv: bool = True,
         if not fin_legal or fin_legal <= HOY_ISO:
             descartados += 1
             continue
-        periodo_real = s.get("periodoReal", {})
+        periodo_real = s.get("periodoReal") or {}
+        # Quien ya dejó la banca (reemplazo) conserva el mandato legal vigente:
+        # solo periodoReal.fin lo dice. Si volvió, lo repone senado.gob.ar.
+        fin_real = periodo_real.get("fin")
+        if fin_real and fin_real <= HOY_ISO:
+            descartados += 1
+            continue
         registros.append({
             "id":                  s.get("id"),
             "nombre":              s.get("nombre"),
