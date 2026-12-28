@@ -646,9 +646,10 @@ def frescura():
 
 
 @app.get("/")
-def raiz():
-    """Redirige al dashboard principal."""
-    return RedirectResponse(url="/dashboard/senado.html", status_code=302)
+def raiz(request: Request):
+    """Redirige al dashboard principal, conservando la consulta (?lang=en)."""
+    q = request.url.query
+    return RedirectResponse(url="/dashboard/senado.html" + (f"?{q}" if q else ""), status_code=302)
 
 
 @app.get("/info")
